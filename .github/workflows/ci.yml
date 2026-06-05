@@ -1,0 +1,43 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        name: Build wasm
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            # tree-sitter 0.26 builds wasm with wasi-sdk (clang), which the CLI
+            # downloads itself - no Emscripten needed. This action provides the CLI.
+            - name: Set up tree-sitter CLI
+              uses: tree-sitter/setup-action/cli@v2
+
+            # --ignore-scripts skips the grammar's native node-gyp build; we only
+            # need its src/*.c to compile the wasm.
+            - run: npm install --ignore-scripts
+
+            - run: npm run build
+
+            - name: Verify wasm was produced
+              run: test -f tree-sitter-blade.wasm
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: tree-sitter-blade-wasm
+                  path: tree-sitter-blade.wasm
+                  if-no-files-found: error

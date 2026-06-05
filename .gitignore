@@ -1,0 +1,8 @@
+node_modules/
+
+# Build artifact - produced by `npm run build`, published to npm + attached to
+# the GitHub release. Not committed.
+tree-sitter-blade.wasm
+
+*.log
+.DS_Store

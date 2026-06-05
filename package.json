@@ -1,0 +1,43 @@
+{
+    "name": "@gcavanunez/tree-sitter-blade-wasm",
+    "version": "0.12.4",
+    "description": "Prebuilt WebAssembly build of the tree-sitter-blade grammar, for use with web-tree-sitter.",
+    "license": "MIT",
+    "author": "gcavanunez",
+    "homepage": "https://github.com/gcavanunez/tree-sitter-blade-wasm",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/gcavanunez/tree-sitter-blade-wasm.git"
+    },
+    "type": "commonjs",
+    "main": "index.js",
+    "types": "index.d.ts",
+    "files": [
+        "tree-sitter-blade.wasm",
+        "index.js",
+        "index.d.ts"
+    ],
+    "keywords": [
+        "tree-sitter",
+        "blade",
+        "laravel",
+        "wasm",
+        "web-tree-sitter"
+    ],
+    "publishConfig": {
+        "access": "public"
+    },
+    "scripts": {
+        "build": "tree-sitter build --wasm -o tree-sitter-blade.wasm node_modules/tree-sitter-blade",
+        "clean": "rm -f tree-sitter-blade.wasm",
+        "prepublishOnly": "npm run build"
+    },
+    "devDependencies": {
+        "tree-sitter-blade": "https://github.com/EmranMR/tree-sitter-blade/archive/5dbdcb0ccbe91e64b038b41545d3acc26c74907a.tar.gz"
+    },
+    "treeSitterBlade": {
+        "repository": "https://github.com/EmranMR/tree-sitter-blade",
+        "ref": "main",
+        "commit": "5dbdcb0ccbe91e64b038b41545d3acc26c74907a"
+    }
+}
