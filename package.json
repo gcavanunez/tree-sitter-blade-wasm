@@ -1,6 +1,6 @@
 {
     "name": "@gcavanunez/tree-sitter-blade-wasm",
-    "version": "0.12.4",
+    "version": "0.0.1",
     "description": "Prebuilt WebAssembly build of the tree-sitter-blade grammar, for use with web-tree-sitter.",
     "license": "MIT",
     "author": "gcavanunez",
